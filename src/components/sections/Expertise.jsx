@@ -3,7 +3,7 @@ import { Index } from "@/components/ui/Index";
 import { expertise } from "@/content/profile";
 
 /**
- * Expertise — four editorial rows on fine rules: index · area · what it makes possible · tools.
+ * Skills / "Experience across the stack" — editorial rows on fine rules: index · area · what I've built in it · tools.
  * lg: 1 / 4 / 4 / 3 columns of the 12-col grid (the index + title wrapper dissolves via `display: contents`).
  * Below lg the row stacks with 12px gaps; the index chip and the title share a line.
  * No logos, no percentages. Server component; data from src/content/profile.js.
@@ -18,13 +18,13 @@ export default function Expertise() {
       surface="soft"
       edge="top"
       index="04"
-      label="Expertise"
+      label="Skills"
       title={
         <>
-          {expertise.length === 6 ? "Six" : expertise.length === 4 ? "Four" : expertise.length} areas, <em className="hl">one workflow</em>.
+          Experience across <em className="hl">the stack</em>.
         </>
       }
-      intro="Grouped by the kind of work they make possible — not a wall of logos."
+      intro="Every layer, from the interface to the server and the store listing — what I've built in each, and the tools I use."
     >
       <ol>
         {expertise.map((area, i) => (
@@ -42,7 +42,7 @@ export default function Expertise() {
             <p className="col-span-12 max-w-prose text-sec-fg2 lg:col-span-4 lg:col-start-6">{area.enables}</p>
 
             <ul
-              className="small col-span-12 flex flex-wrap gap-x-3 gap-y-1 text-sec-fg2 lg:col-span-3 lg:col-start-10"
+              className="small col-span-12 flex flex-wrap content-start gap-x-3 gap-y-1 self-start text-sec-fg2 lg:col-span-3 lg:col-start-10"
               aria-label={`${area.title} — tools`}
             >
               {area.tools.map((tool, j) => (

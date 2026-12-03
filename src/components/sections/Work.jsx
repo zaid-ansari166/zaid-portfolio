@@ -11,7 +11,7 @@ const TITLE = (
   </>
 );
 const INTRO =
-  "Six apps live on the stores, freelance products for clients in Canada and the UK, and AI platforms — built with React Native, Next.js, NestJS and FastAPI, from the API to the store listing.";
+  "Pixo first — the vault I built alone, now at 10,000+ downloads. Then apps on Google Play and the App Store, freelance products for clients in Canada and the UK, and AI platforms — from the API to the store listing.";
 
 // Column spans of the layouts that share a `.grid-12` row; every other layout takes a row of its own.
 const SPAN = { wide: 7, narrow: 5 };

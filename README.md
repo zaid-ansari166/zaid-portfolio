@@ -1,6 +1,6 @@
 # Zaid Ansari — portfolio
 
-Personal portfolio of Zaid Ansari, full-stack & AI developer (Indore, India).
+Personal portfolio of Zaid Ansari — Director, Pixo Tech Ltd (London) · Full-Stack & AI Developer (Indore, India).
 Built with the Next.js 13 app router (plain JavaScript) and Tailwind CSS. No animation
 libraries, no icon packs: motion is CSS plus a few small client components (two of them canvas 2D),
 icons are inline SVG.

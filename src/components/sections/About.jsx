@@ -47,7 +47,7 @@ export default function About() {
       <hr className="rule mt-12" />
       <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4" data-reveal="">
         <p className="small text-sec-fg2">
-          Currently at {siteConfig.company} · {siteConfig.location}
+          {about.current || `Currently at ${siteConfig.company} · ${siteConfig.location}`}
         </p>
         {siteConfig.resumeUrl ? (
           // Plain anchor on purpose: `download` needs a same-origin navigation, and next/link would prefetch the PDF as a route.

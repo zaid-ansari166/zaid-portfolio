@@ -62,11 +62,15 @@ const jsonLd = {
       url: siteConfig.url,
       email: `mailto:${siteConfig.email}`,
       jobTitle: siteConfig.jobTitle,
-      worksFor: { "@type": "Organization", name: siteConfig.company },
+      worksFor: {
+        "@type": "Organization",
+        name: siteConfig.company,
+        address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+      },
       description: siteConfig.description,
       address: { "@type": "PostalAddress", addressLocality: "Indore", addressRegion: "Madhya Pradesh", addressCountry: "IN" },
       sameAs: [siteConfig.github, siteConfig.linkedin],
-      knowsAbout: ["React Native", "React", "Next.js", "Node.js", "NestJS", "FastAPI", "WebRTC", "Voice AI", "Multi-agent systems", "Large Language Models", "OpenAI", "Claude", "Gemini"],
+      knowsAbout: ["React", "Next.js", "React Native", "Node.js", "NestJS", "FastAPI", "WebRTC", "DevOps", "Docker", "AWS", "Firebase", "App Store & Play Store publishing", "WordPress", "Voice AI", "Multi-agent systems", "Large Language Models", "OpenAI", "Claude", "Gemini"],
     },
     {
       "@type": "WebSite",

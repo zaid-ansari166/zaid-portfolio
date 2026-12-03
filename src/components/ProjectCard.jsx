@@ -67,18 +67,43 @@ function Cover({ project, priority }) {
   );
 }
 
-/** "01 / 06" — crop-mark index chip plus the running total (read as "Project 01 of 06"). */
-function Counter({ index, total, size = "md" }) {
+/**
+ * "01 / 06" — crop-mark index chip plus the running total (read as "Project 01 of 06"), then the project's
+ * `badges` (e.g. "Freelance · Canada") as a mono label run that wraps under the chip on narrow screens.
+ */
+function Counter({ index, total, badges = [], size = "md" }) {
   return (
-    <p className="flex items-center">
-      <span className="sr-only">Project </span>
-      <Index size={size}>{index}</Index>
-      <span className="label ml-3">
-        <span aria-hidden="true">/ </span>
-        <span className="sr-only">of </span>
-        {pad(total)}
-      </span>
-    </p>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      <p className="flex items-center">
+        <span className="sr-only">Project </span>
+        <Index size={size}>{index}</Index>
+        <span className="label ml-3">
+          <span aria-hidden="true">/ </span>
+          <span className="sr-only">of </span>
+          {pad(total)}
+        </span>
+      </p>
+      {badges.length ? (
+        // one run of text: no-break spaces keep each badge whole and its "·" on the same line, so a wrap never
+        // starts a line with a separator
+        <p className="label text-sec-fg">{badges.map((b) => b.replace(/ /g, "\u00A0")).join("\u00A0· ")}</p>
+      ) : null}
+    </div>
+  );
+}
+
+/** Featured card only: the project's headline numbers as a compact figures row. */
+function Stats({ stats }) {
+  if (!stats || !stats.length) return null;
+  return (
+    <dl className="figures figures--3 mt-10 md:mt-12">
+      {stats.map((stat) => (
+        <div key={stat.label}>
+          <dd className="v">{stat.value}</dd>
+          <dt className="k">{stat.label}</dt>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -103,10 +128,10 @@ function Tags({ tags = [], metric, className = "" }) {
 
 /** Text block for wide / narrow / row cards. */
 function Details({ project, total, titleId }) {
-  const { slug, index, name, tagline, summary, role, status, tags, metric } = project;
+  const { slug, index, name, tagline, summary, role, status, tags, metric, badges } = project;
   return (
     <>
-      <Counter index={index} total={total} />
+      <Counter index={index} total={total} badges={badges} />
       <h3 id={titleId} className="h-sub mt-3">
         {name}
       </h3>
@@ -126,7 +151,7 @@ function Details({ project, total, titleId }) {
 }
 
 function FeaturedCard({ project, total, priority, titleId }) {
-  const { slug, index, name, tagline, summary, role, client, platforms = [], status, tags, metric } = project;
+  const { slug, index, name, tagline, summary, role, client, platforms = [], status, tags, metric, badges, stats } = project;
   // meta rows — only the facts the data actually has
   const meta = [
     ["Role", role],
@@ -140,7 +165,7 @@ function FeaturedCard({ project, total, priority, titleId }) {
       <Cover project={project} priority={priority} />
       <div className="grid-12 mt-8 md:mt-10">
         <div className="col-span-12 lg:col-span-7">
-          <Counter index={index} total={total} size="lg" />
+          <Counter index={index} total={total} badges={badges} size="lg" />
           <h3 id={titleId} className="h-section mt-4">
             {name}
           </h3>
@@ -158,12 +183,14 @@ function FeaturedCard({ project, total, priority, titleId }) {
               ))}
             </dl>
           ) : null}
-          <Tags tags={tags} metric={metric} className="mt-5" />
+          {/* with a figures row below, the metric pill would only repeat its first figure */}
+          <Tags tags={tags} metric={stats && stats.length ? null : metric} className="mt-5" />
           <ArrowLink href={caseStudyHref(slug)} className="mt-4">
             View the {name} case study
           </ArrowLink>
         </div>
       </div>
+      <Stats stats={stats} />
     </>
   );
 }

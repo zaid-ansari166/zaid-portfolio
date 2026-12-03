@@ -21,8 +21,8 @@ function Line({ text, highlight }) {
 
 /**
  * Hero — open to the world: the starfield shows through and the particle constellation assembles on the right.
- * Left: index + label, the three-line headline (mask-reveal per line, one phrase in cyan), support copy,
- * CTAs and a mono note. Below: the figures row. Load motion is pure CSS; reduced motion disables it.
+ * Left: index + label, the headline (the title line, mask-reveal per line, one phrase in cyan), the mono sub-line
+ * of work areas, support copy, CTAs and a mono note. Below: the figures row. Load motion is pure CSS; reduced motion disables it.
  */
 export default function Hero() {
   const lines = hero.headline;
@@ -56,6 +56,15 @@ export default function Hero() {
             </span>
           ))}
         </h1>
+
+        {/* Sub-line: every layer of the work, as one wrapping mono row (a cyan square marks each item) */}
+        {hero.tagline?.length ? (
+          <ul className={`enter mt-6 md:mt-8 ${styles.tagline}`} style={{ "--i": 1 }} aria-label="Areas of work">
+            {hero.tagline.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ) : null}
 
         {/* Support + CTAs */}
         <div className="grid-12 mt-8 md:mt-10">

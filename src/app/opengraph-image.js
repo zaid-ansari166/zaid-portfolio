@@ -2,7 +2,7 @@ import { ImageResponse } from "next/server";
 import { siteConfig } from "@/content/site";
 
 export const runtime = "edge";
-export const alt = "Zaid Ansari — AI & full-stack developer";
+export const alt = "Zaid Ansari — Director, Pixo Tech Ltd (London) · Full-Stack & AI Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,10 +17,10 @@ const NODE = "rgba(47,94,255,0.6)"; // hollow node squares on a route
 const DOT = "rgba(255,255,255,0.10)"; // dot grid
 
 // Copy mirrors the hero (src/content/profile.js). Kept literal here because the layout is
-// tuned to these line lengths at 88px — a longer headline would overflow the 1200px canvas.
-const LABEL = "Zaid Ansari — AI & full-stack developer, Indore";
-const HEADLINE = [["Mobile apps, backends"], ["and", "AI features", ","], ["shipped end to end."]]; // line 2: middle part is cyan
-const FOOTNOTE = "6 apps live on the stores · React Native · NestJS · LLM features";
+// tuned to these line lengths at 76px — a longer headline would overflow the 1200px canvas.
+const LABEL = "Zaid Ansari — Indore, India";
+const HEADLINE = [["Director,"], ["", "Pixo Tech Ltd", " (London)"], ["Full-Stack & AI Developer"]]; // line 2: middle part is cyan
+const FOOTNOTE = "Frontend · Backend · Mobile · DevOps · Cloud · AI / LLM";
 
 // Host shown bottom-right: protocol and any trailing slash stripped.
 const host = siteConfig.url.replace(/^https?:\/\//, "").replace(/\/+$/, "");
@@ -124,18 +124,18 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 88,
+            fontSize: 76,
             fontWeight: 700,
-            lineHeight: 0.98,
+            lineHeight: 1.04,
             letterSpacing: -3,
             color: FG,
           }}
         >
           <div style={{ display: "flex" }}>{HEADLINE[0][0]}</div>
           <div style={{ display: "flex" }}>
-            <span>{HEADLINE[1][0]}</span>
-            <span style={{ color: ACCENT, marginLeft: 22 }}>{HEADLINE[1][1]}</span>
-            <span>{HEADLINE[1][2]}</span>
+            {HEADLINE[1][0] ? <span style={{ marginRight: 20 }}>{HEADLINE[1][0]}</span> : null}
+            <span style={{ color: ACCENT }}>{HEADLINE[1][1]}</span>
+            <span style={{ whiteSpace: "pre" }}>{HEADLINE[1][2]}</span>
           </div>
           <div style={{ display: "flex" }}>{HEADLINE[2][0]}</div>
         </div>

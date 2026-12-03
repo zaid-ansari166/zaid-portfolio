@@ -1,153 +1,157 @@
 // Profile copy — hero, about, expertise, experience, education, contact. Data only; edit freely.
-// Every fact here comes from the Sept 2026 resume; nothing is invented. Anything uncertain carries an `// EDIT:` comment.
+// Every fact here comes from the Dec 2026 resume (Zaid-Ansari-Resume-v5.pdf); nothing is invented.
 
 export const hero = {
-  label: "Zaid Ansari — AI & full-stack developer, Indore",
-  headline: ["Mobile apps, backends", "and AI features,", "shipped end to end."],
-  highlight: "AI features", // rendered in cyan wherever it appears in the headline
+  label: "Zaid Ansari — Indore, India",
+  // The title line, one entry per display line ("·" in the resume becomes the line break); `highlight` is set in cyan.
+  // "Pixo Tech Ltd" uses no-break spaces (\u00A0) so the company name never splits across lines on phones.
+  headline: ["Director,", "Pixo\u00A0Tech\u00A0Ltd (London)", "Full-Stack & AI Developer"],
+  highlight: "Pixo\u00A0Tech\u00A0Ltd",
+  // Sub-line under the headline: every layer of the work.
+  tagline: ["Frontend", "Backend", "Mobile", "DevOps & Servers", "Cloud & DB", "App / Play Store", "WordPress", "AI / LLM"],
   // Scenes the hero particles assemble into, in order; each scene is its lines (uppercase reads best as a dot-matrix).
-  stage: { scenes: [["ZAID", "ANSARI"], ["AI &", "FULL-STACK", "DEVELOPER"]] },
+  stage: { scenes: [["ZAID", "ANSARI"], ["DIRECTOR", "PIXO TECH LTD"], ["FULL-STACK", "& AI", "DEVELOPER"]] },
   support:
-    "I went from intern to full-stack & AI developer at Mataaf Technology, building mobile and web apps on NestJS and FastAPI backends, WebRTC video, voice AI and multi-agent LLM systems. Six apps are live on the stores, plus freelance work for clients in Canada and the UK.",
+    "Four years hands-on across every layer, since January 2023. I built Pixo single-handedly to 10,000+ downloads on Play Store & App Store — 100–200 new users a day — and now lead its growth across the UK, Europe, the US and Asia.",
   primaryCta: { label: "Explore my work", href: "#work" },
   secondaryCta: { label: "Let's talk", href: "#contact" },
   facts: [
-    { value: "3.5+", label: "years shipping products" },
-    { value: "6", label: "apps live on the stores" },
-    { value: "16+", label: "projects delivered" },
-    { value: "8+", label: "AI products built" },
+    { value: "10,000+", label: "Pixo downloads" },
+    { value: "100–200", label: "new users / day" },
+    { value: "5", label: "apps live on Play Store (2 also on iOS)" },
+    { value: "4", label: "years experience · 16+ projects" },
   ],
 };
 
 export const about = {
   paragraphs: [
-    "I've been writing software since 11th grade. In January 2023 I joined Mataaf Technology as an intern, shipped production React components and Express APIs in my first month, and was promoted twice in 18 months — to junior developer, then to full-stack & AI developer. I now lead the AI-first products, review code and mentor juniors.",
-    "Day to day that means voice AI agents, multi-agent LLM systems and RAG pipelines built with GPT, Claude and Gemini; microservices in NestJS and FastAPI, containerized with Docker and deployed behind Nginx with CI/CD on AWS; and real-time systems over WebRTC and Socket.io. Alongside the job I've delivered freelance products for clients in Canada and the UK — Pixo, Pixo AI Detector, eazyTalks, Bestby Bites and HirePross — and completed my BCA at Renaissance University, Indore, in 2026.",
+    "I'm Director & Head of International Development at Pixo Tech Ltd, London, and a hands-on Full-Stack & AI Developer with 4 years of experience (since Jan 2023) across every layer — frontend, backend, mobile, DevOps & servers, cloud, databases, app-store publishing, WordPress and AI / LLM.",
+    "I built Pixo single-handedly to 10,000+ downloads on Play Store & App Store (100–200 new users a day) and now lead its growth across the UK, Europe, the US and Asia. Earlier I went from intern to Full-Stack & AI Developer in 18 months at Mataaf Technology, and delivered freelance products for Canada & UK clients.",
+    "Open to Full-Stack / AI Engineer & Tech Lead roles (remote or Indore) and freelance/contract work.",
   ],
   facts: [
     { label: "Based in", value: "Indore, India" },
-    { label: "Currently", value: "Full-Stack & AI Developer, Mataaf Technology" },
+    { label: "Currently", value: "Director & Head of International Development, Pixo Tech Ltd (London)" },
     { label: "Education", value: "BCA, Renaissance University (2023–2026)" },
-    { label: "Working with", value: "React Native, Next.js, NestJS, FastAPI, LLM APIs" },
+    { label: "Open to", value: "Full-Stack / AI Engineer & Tech Lead roles (remote or Indore), freelance & contract" },
   ],
+  current: "Currently Director at Pixo Tech Ltd, London · based in Indore, India",
 };
 
+// Skills, grouped by area. `title` + `tools` are the resume's SKILLS groups (labels kept as written);
+// `enables` is the matching card from the resume's "Experience Across the Stack" page.
 export const expertise = [
   {
     index: "01",
-    title: "AI engineering",
+    title: "Frontend",
     enables:
-      "Voice AI agents, multi-agent LLM systems and RAG pipelines that turn a model into a working product feature — grounded in a business's own data and connected to its tools through MCP.",
-    tools: [
-      "OpenAI GPT",
-      "Claude",
-      "Gemini",
-      "RAG pipelines",
-      "Multi-agent systems",
-      "Voice AI",
-      "MCP",
-      "Prompt engineering",
-      "Python",
-    ],
+      "Production web apps in React, Next.js, Angular, Vue/Nuxt and desktop in Electron — dashboards, marketplaces, admin panels, responsive & pixel-accurate UI.",
+    tools: ["JavaScript", "TypeScript", "React", "Next.js", "Angular", "Vue.js", "Nuxt.js", "Electron.js", "Redux", "Zustand", "Tailwind", "React Three Fiber / Three.js"],
   },
   {
     index: "02",
-    title: "Web front ends",
+    title: "Backend",
     enables:
-      "Product front ends in React, Next.js, Angular and Vue that stay fast and maintainable as they grow, plus desktop builds with Electron.",
-    tools: [
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Angular",
-      "Vue.js",
-      "Nuxt.js",
-      "Electron.js",
-      "Vite",
-      "Redux",
-      "Zustand",
-      "Tailwind CSS",
-    ],
+      "Node.js / NestJS and Python / FastAPI services — REST APIs, auth, Stripe payments, WebRTC & Socket.io real-time, microservice architecture.",
+    tools: ["Node.js", "NestJS", "Express", "Python", "FastAPI", "REST APIs", "microservices", "WebRTC", "Socket.io", "auth & payments"],
   },
   {
     index: "03",
-    title: "Backend & real-time systems",
+    title: "Mobile",
     enables:
-      "REST APIs and microservices in Node.js, NestJS and FastAPI on MongoDB or PostgreSQL, with peer-to-peer video calling over WebRTC and Socket.io messaging at production scale.",
-    tools: [
-      "Node.js",
-      "NestJS",
-      "Express",
-      "FastAPI",
-      "MongoDB",
-      "PostgreSQL",
-      "Firebase",
-      "REST APIs",
-      "Microservices",
-      "WebRTC",
-      "Socket.io",
-    ],
+      "React Native / Expo (+ Kotlin, Java, Swift) — 5 apps in production: encryption, biometrics, push, IAP, Bluetooth printing, offline-first sync.",
+    tools: ["React Native", "Expo", "Kotlin", "Java", "Swift", "push notifications", "in-app purchases", "biometrics", "offline-first"],
   },
   {
     index: "04",
-    title: "Mobile & native",
+    title: "DevOps & Servers",
     enables:
-      "Cross-platform apps in React Native and Expo, with native Kotlin, Java and Swift modules where the platform needs them — taken through auth, push, in-app purchases and store release.",
-    tools: ["React Native", "Expo", "Kotlin", "Java", "Swift"],
+      "Set up and run Linux (Ubuntu) and macOS servers — Docker, Nginx reverse proxy, SSL, CI/CD pipelines, backups, monitoring and zero-downtime deploys.",
+    tools: ["Linux (Ubuntu) & macOS servers", "Docker", "Nginx", "SSL", "CI/CD pipelines", "Git", "backups", "monitoring"],
   },
   {
     index: "05",
-    title: "CMS & growth",
+    title: "Cloud & Databases",
     enables:
-      "WordPress sites built and managed end to end, with on-page SEO, AEO and GEO strategy measured in Google Analytics and Search Console.",
-    tools: ["WordPress", "SEO", "AEO", "GEO", "Google Analytics", "Search Console"],
+      "AWS, Firebase, Vercel hosting; MongoDB, PostgreSQL, Firestore — schema design, encrypted cloud backup & cross-device sync for Pixo.",
+    tools: ["AWS", "Firebase", "Vercel", "MongoDB", "PostgreSQL", "Firestore", "data modelling", "cloud sync"],
   },
   {
     index: "06",
-    title: "Cloud & delivery",
+    title: "App Store & Play Store",
     enables:
-      "Docker images behind Nginx, CI/CD pipelines and AWS deployments owned end to end, so releases are routine and hosting stays maintained.",
-    tools: ["Docker", "Nginx", "AWS", "CI/CD", "Git", "Website management", "Figma", "Postman"],
+      "End-to-end publishing on Google Play Console & App Store Connect — listings, screenshots, ASO, TestFlight, review handling, policy compliance, updates.",
+    tools: ["Play Console & App Store Connect", "listings", "ASO", "releases", "TestFlight", "review & policy compliance"],
+  },
+  {
+    index: "07",
+    title: "AI / LLM",
+    enables:
+      "GPT, Claude, Gemini apps — voice-AI agents (Pipecat), multi-agent systems, RAG pipelines, MCP tools, chatbots and on-device OCR + LLM.",
+    tools: ["OpenAI GPT", "Claude", "Gemini", "RAG", "multi-agent systems", "voice AI (Pipecat)", "MCP", "prompt engineering"],
+  },
+  {
+    index: "08",
+    title: "WordPress & SEO",
+    enables:
+      "Custom WordPress sites from design to launch, Docker-based hosting & maintenance, SEO / AEO / GEO tracked with Google Analytics & Search Console.",
+    tools: ["Custom WordPress sites", "hosting", "SEO / AEO / GEO", "Google Analytics", "Search Console"],
   },
 ];
 
+// Work history, newest first: one entry per company, its roles newest first.
 export const experience = [
   {
-    role: "Full-Stack & AI Developer",
-    company: "Mataaf Technology",
-    location: "Remote",
-    start: "Jul 2024",
+    company: "Pixo Tech Ltd",
+    location: "London, UK (remote)",
+    start: "May 2026",
     end: "Present",
-    points: [
-      "Lead development of AI-first products — voice AI agents, multi-agent LLM systems, RAG pipelines and process automation with GPT, Claude and Gemini; review code, mentor juniors and drive Agile delivery.",
-      "Architected backends as microservices on Node.js/NestJS and Python/FastAPI with Docker, Nginx and CI/CD on AWS, owning deployments end to end.",
-      "Engineered real-time systems: peer-to-peer audio/video calling over WebRTC and Socket.io messaging at production scale.",
-      "Shipped cross-platform mobile apps in React Native with native Kotlin/Swift modules — six live on Google Play, two on the App Store and a third in review, 10K+ downloads — and manage client websites end to end: WordPress builds, Docker-based hosting and SEO / AEO / GEO strategy.",
+    current: true,
+    roles: [
+      {
+        title: "Director & Head of International Development",
+        start: "May 2026",
+        end: "Present",
+        points: [
+          "Company Director — own product direction, engineering and growth of Pixo (10,000+ downloads).",
+          "Lead international development — taking Pixo to families across the UK, Europe, the US and Asia.",
+          "Sole engineer: React Native app, backend, encrypted cloud backup, servers, releases — built and run end to end.",
+          "Own Play Store & App Store listings, ASO, releases and policy compliance; 100–200 new users a day.",
+        ],
+      },
     ],
   },
   {
-    role: "Junior Full-Stack Developer",
-    company: "Mataaf Technology",
-    location: "Remote",
-    start: "Apr 2023",
-    end: "Jun 2024",
-    points: [
-      "Built full-stack features across React, Next.js and Angular front ends and Node.js/NestJS backends on MongoDB and PostgreSQL.",
-      "Released React Native apps end to end: authentication, push notifications, in-app purchases and store launches.",
-      "Integrated OpenAI GPT APIs into chatbots and internal tools; delivered client WordPress sites with on-page SEO and performance tuning.",
-    ],
-  },
-  {
-    role: "Software Development Intern",
     company: "Mataaf Technology",
     location: "Remote",
     start: "Jan 2023",
-    end: "Mar 2023",
-    points: [
-      "Shipped production UI components in React within the first month.",
-      "Built REST APIs in Express that went to production in the same month.",
-      "Promoted to Junior Developer after three months.",
+    end: "May 2026",
+    roles: [
+      {
+        title: "Full-Stack & AI Developer",
+        start: "Jul 2024",
+        end: "May 2026",
+        points: [
+          "Led AI-first products — voice-AI agents, multi-agent LLM systems, RAG pipelines (GPT, Claude, Gemini).",
+          "Architected microservices (NestJS, FastAPI); Docker, Nginx, CI/CD on AWS; owned Linux servers & deployments.",
+          "Engineered real-time systems — WebRTC P2P audio/video calling and Socket.io messaging in production.",
+          "Shipped React Native apps — 5 live on Play Store, 2 on iOS App Store; ran client WordPress sites & SEO.",
+        ],
+      },
+      {
+        title: "Junior Full-Stack Developer",
+        start: "Apr 2023",
+        end: "Jun 2024",
+        points: [
+          "Built React / Next.js / Angular frontends, Node.js / NestJS backends (MongoDB, PostgreSQL), React Native apps (auth, push, IAP) and OpenAI GPT integrations.",
+        ],
+      },
+      {
+        title: "Software Development Intern",
+        start: "Jan 2023",
+        end: "Mar 2023",
+        points: ["Shipped React components and Express REST APIs in month one — promoted to Junior Developer in 3 months."],
+      },
     ],
   },
 ];

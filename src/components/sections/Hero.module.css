@@ -16,3 +16,55 @@ section.hero {
     max-width: 19ch; /* keeps the right 40% clear for the rocket */
   }
 }
+
+/* Sub-line under the headline: the areas of work as one wrapping mono row; each item carries its own cyan square,
+   so a wrapped line never starts with a stray separator. */
+.tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  max-width: 46rem;
+  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--s-fg);
+}
+
+.tagline li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.tagline li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: var(--accent);
+}
+
+/* 1024–1279px: the particle backdrop sits close to the text column, so the title line and sub-line run narrower */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero .headline {
+    font-size: 3.25rem;
+  }
+  .tagline {
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tagline {
+    max-width: 40rem;
+  }
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .hero .headline {
+    font-size: 3.75rem;
+  }
+}

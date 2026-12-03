@@ -779,6 +779,17 @@ textarea.input {
   }
 }
 
+/* three figures (the featured project card): one column on phones, three from 640px */
+.figures--3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .figures--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .figures > div {
   position: relative;
   padding-left: 14px;
