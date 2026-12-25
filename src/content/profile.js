@@ -3,14 +3,13 @@
 
 export const hero = {
   label: "Zaid Ansari — Indore, India",
-  // The title line, one entry per display line ("·" in the resume becomes the line break); `highlight` is set in cyan.
-  // "Pixo Tech Ltd" uses no-break spaces (\u00A0) so the company name never splits across lines on phones.
-  headline: ["Director,", "Pixo\u00A0Tech\u00A0Ltd (London)", "Full-Stack & AI Developer"],
-  highlight: "Pixo\u00A0Tech\u00A0Ltd",
+  // One entry per display line; `highlight` is set in cyan.
+  headline: ["Full-Stack &", "AI Developer"],
+  highlight: "AI Developer",
   // Sub-line under the headline: every layer of the work.
   tagline: ["Frontend", "Backend", "Mobile", "DevOps & Servers", "Cloud & DB", "App / Play Store", "WordPress", "AI / LLM"],
   // Scenes the hero particles assemble into, in order; each scene is its lines (uppercase reads best as a dot-matrix).
-  stage: { scenes: [["ZAID", "ANSARI"], ["DIRECTOR", "PIXO TECH LTD"], ["FULL-STACK", "& AI", "DEVELOPER"]] },
+  stage: { scenes: [["ZAID", "ANSARI"], ["FULL-STACK", "& AI", "DEVELOPER"]] },
   support:
     "Four years hands-on across every layer, since January 2023. I built Pixo single-handedly to 10,000+ downloads on Play Store & App Store — 100–200 new users a day — and now lead its growth across the UK, Europe, the US and Asia.",
   primaryCta: { label: "Explore my work", href: "#work" },

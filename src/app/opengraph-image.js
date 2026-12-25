@@ -2,7 +2,7 @@ import { ImageResponse } from "next/server";
 import { siteConfig } from "@/content/site";
 
 export const runtime = "edge";
-export const alt = "Zaid Ansari — Director, Pixo Tech Ltd (London) · Full-Stack & AI Developer";
+export const alt = "Zaid Ansari — Full-Stack & AI Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,9 +17,9 @@ const NODE = "rgba(47,94,255,0.6)"; // hollow node squares on a route
 const DOT = "rgba(255,255,255,0.10)"; // dot grid
 
 // Copy mirrors the hero (src/content/profile.js). Kept literal here because the layout is
-// tuned to these line lengths at 76px — a longer headline would overflow the 1200px canvas.
+// tuned to these line lengths at 96px — a longer headline would overflow the 1200px canvas.
 const LABEL = "Zaid Ansari — Indore, India";
-const HEADLINE = [["Director,"], ["", "Pixo Tech Ltd", " (London)"], ["Full-Stack & AI Developer"]]; // line 2: middle part is cyan
+const HEADLINE = [["Full-Stack &"], ["", "AI Developer", ""]]; // line 2: middle part is cyan
 const FOOTNOTE = "Frontend · Backend · Mobile · DevOps · Cloud · AI / LLM";
 
 // Host shown bottom-right: protocol and any trailing slash stripped.
@@ -124,7 +124,7 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            fontSize: 76,
+            fontSize: 96,
             fontWeight: 700,
             lineHeight: 1.04,
             letterSpacing: -3,
@@ -137,7 +137,6 @@ export default function OpengraphImage() {
             <span style={{ color: ACCENT }}>{HEADLINE[1][1]}</span>
             <span style={{ whiteSpace: "pre" }}>{HEADLINE[1][2]}</span>
           </div>
-          <div style={{ display: "flex" }}>{HEADLINE[2][0]}</div>
         </div>
 
         {/* Bottom: rule + footnote / host */}
